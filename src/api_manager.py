@@ -4,7 +4,7 @@ import time
 import streamlit as st
 import requests
 import json
-from config import get_random_api_key, APP_SETTINGS
+from config import get_random_api_key, get_api_keys, APP_SETTINGS
 
 # 로깅 설정
 logging.basicConfig(level=logging.INFO)
@@ -46,7 +46,7 @@ class APIManager:
         """다른 API 키로 전환"""
         previous_key = self.current_api_key
         try:
-            while self.current_api_key == previous_key:
+            while self.current_api_key == previous_key and len(set(get_api_keys())) > 1:
                 self.current_api_key = get_random_api_key()
             
             genai.configure(api_key=self.current_api_key)
