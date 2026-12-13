@@ -44,6 +44,6 @@ APP_SETTINGS = {
     "description": "학생 간 관계 설문조사 데이터를 소셜 네트워크 분석 그래프로 변환합니다.",
     "logo_path": "assets/logo.png",
     "max_file_size_mb": 10,
-    "gemini_model": "gemini-2.0-flash",
+    "gemini_model": "gemini-3.8-flash",
     "debug_mode": False
 } 
